@@ -208,7 +208,39 @@ updateCarousel();
 
 
 /* ==========================================================================
-3. FORMULÁRIO DE CADASTRO DE CLIENTES -> REDIRECIONAMENTO PARA WHATSAPP
+3. CERA DE CHOCOLATE (COMEÇA A CAIR QUANDO O CADASTRO APARECE NA TELA)
+   ========================================================================== */
+const cera = document.getElementById('ceraCaindo');
+const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arquivoCera = menosMovimento ? cera.dataset.parada : cera.dataset.animada;
+
+function soltarCera() {
+    cera.addEventListener('load', () => cera.classList.add('visivel'), { once: true });
+    cera.src = arquivoCera;
+}
+
+if ('IntersectionObserver' in window) {
+    // Baixa o arquivo um pouco antes, para a cera não atrasar ao chegar na seção
+    const preCarregar = new IntersectionObserver((itens, obs) => {
+        if (!itens[0].isIntersecting) return;
+        obs.disconnect();
+        new Image().src = arquivoCera;
+    }, { rootMargin: '900px 0px' });
+    preCarregar.observe(cera.parentElement);
+
+    const aparecer = new IntersectionObserver((itens, obs) => {
+        if (!itens[0].isIntersecting) return;
+        obs.disconnect();
+        soltarCera();
+    }, { threshold: 0.3 });
+    aparecer.observe(cera.parentElement);
+} else {
+    soltarCera();
+}
+
+
+/* ==========================================================================
+4. FORMULÁRIO DE CADASTRO DE CLIENTES -> REDIRECIONAMENTO PARA WHATSAPP
    ========================================================================== */
 const cadastroForm = document.getElementById('cadastroForm');
 const formFeedback = document.getElementById('formFeedback');
