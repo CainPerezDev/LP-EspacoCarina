@@ -49,11 +49,27 @@
                 </div>
             </div>
 
-            <!-- IMAGEM DE DESTAQUE -->
+            <!-- FOTO 3D: o mural fica atrás, a Carina sai da moldura e as pétalas flutuam na frente -->
             <div class="hero-image-wrapper">
-                <div class="image-frame">
-                    <img src="img/Carina ConvidaCafe.jpeg" alt="Carina, do Espaço Carina, convidando para um café">
-                    <div class="image-caption">Conheça nosso espaço!</div>
+                <div class="foto3d" id="foto3D">
+                    <div class="foto-cartao">
+                        <span class="petala p1"></span>
+                        <span class="petala p2"></span>
+                        <span class="petala p3"></span>
+                        <div class="foto-sombra"></div>
+                        <div class="foto-moldura">
+                            <img class="foto-fundo" src="img/carina-cafe-fundo.webp" alt="" width="720" height="1272">
+                        </div>
+                        <div class="foto-recorte">
+                            <img class="foto-frente" src="img/carina-cafe-frente.webp" width="720" height="1272"
+                                 alt="Carina sorrindo e oferecendo uma xícara de café com a marca do espaço">
+                        </div>
+                        <div class="foto-brilho"></div>
+                        <div class="image-caption">Conheça nosso espaço!</div>
+                        <span class="petala p4"></span>
+                        <span class="petala p5"></span>
+                        <span class="petala p6"></span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -62,9 +78,9 @@
     <!-- SEÇÃO 2: CARROSSEL 3D CENTRALIZADO (3 CARDS VERTICAIS) -->
     <section id="servicos" class="carousel-section">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header revelar">
                 <h2>Sua pele mais lisa, macia e renovada com o toque da Cera Marroquina.</h2>
-                <p>Navegue pelas setas para conhecer os detalhes do nosso atendimento</p>
+                <p>Arraste para o lado ou use as setas para conhecer os detalhes do nosso atendimento</p>
             </div>
 
             <div class="carousel-container">
@@ -74,41 +90,53 @@
                 </button>
 
                 <!-- Palco dos Cards Verticais (Sempre 3 visíveis: Esquerda, Centro, Direita) -->
-                <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-track" id="carouselTrack" role="group" aria-label="Nossos cuidados">
                     
                     <!-- CARD 1 (TROQUE AS FOTOS NOS LINKS SRC ABAIXO) -->
                     <div class="carousel-card" data-index="0">
+                        <div class="card-miolo">
                         <img src="img/Cera ilustrativa marroquina choc..jpeg" alt="Cera Marroquina">
                         <div class="card-overlay">
                             <h3>Cera Marroquina</h3>
                             <p>Fórmula natural com propriedades calmantes e hidratantes.</p>
+                            <a href="#agendar" class="card-link" data-servico="Pacote Promocional">Quero saber mais <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                         </div>
                     </div>
 
                     <!-- CARD 2 -->
                     <div class="carousel-card" data-index="1">
+                        <div class="card-miolo">
                         <img src="img/ExAntesDepoisBarba.jpeg" alt="Depilação Facial">
                         <div class="card-overlay">
                             <h3>Depilação Facial</h3>
                             <p>Delicadeza máxima para regiões sensíveis do rosto.</p>
+                            <a href="#agendar" class="card-link" data-servico="Facial">Agendar facial <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                         </div>
                     </div>
 
                     <!-- CARD 3 -->
                     <div class="carousel-card" data-index="2">
+                        <div class="card-miolo">
                         <img src="img/FotoCeraNaPele perna.jpeg" alt="Depilação Corporal">
                         <div class="card-overlay">
                             <h3>Depilação Corporal</h3>
                             <p>Pele lisa por muito mais tempo e sem irritações.</p>
+                            <a href="#agendar" class="card-link" data-servico="Pernas">Agendar corporal <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                         </div>
                     </div>
 
                     <!-- CARD 4 -->
                     <div class="carousel-card" data-index="3">
-                        <img src="img/SalaAtendimento.jpeg" alt="SalaAtendimento">
+                        <div class="card-miolo">
+                        <img src="img/SalaAtendimento.jpeg" alt="Sala de atendimento do Espaço Carina">
                         <div class="card-overlay">
                             <h3>Nosso Espaço</h3>
                             <p>Aqui temos todo o cuidado para você se sentir bem</p>
+                            <a href="#agendar" class="card-link">Agendar visita <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
                         </div>
                     </div>
 
@@ -119,6 +147,7 @@
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
+            <div class="carousel-dots" id="carouselDots"></div>
         </div>
     </section>
 
@@ -129,39 +158,77 @@
             <!-- FORMULÁRIO DE CADASTRO -->
             <div class="form-box">
                 <!-- CERA DE CHOCOLATE CAINDO NA FRENTE DO CARD (a animação começa pelo script.js) -->
-                <img class="cera-caindo" id="ceraCaindo" alt="" aria-hidden="true" width="480" height="1140"
-                     data-animada="img/cera-chocolate.webp" data-parada="img/cera-chocolate-final.webp">
-                <h2>Cadastre-se & Agende</h2>
-                <p>Preencha seus dados para garantir seu horário ou receber novidades e promoções exclusivas.</p>
-                
-                <form id="cadastroForm">
-                    <div class="input-group">
-                        <label for="nome">Nome Completo</label>
-                        <input type="text" id="nome" placeholder="Digite seu nome" required>
-                    </div>
+                <div class="cena-cera" id="cenaCera" aria-hidden="true">
+                    <img class="cera-caindo" id="ceraCaindo" alt="" width="593" height="1140"
+                         data-animada="img/cera-chocolate.webp" data-parada="img/cera-chocolate-final.webp">
+                    <span class="gota"></span>
+                </div>
+                <h2 class="revelar">Cadastre-se & Agende</h2>
+                <p class="revelar">Escolha o cuidado, o melhor dia e envie tudo pronto pelo WhatsApp.</p>
 
-                    <div class="input-group">
-                        <label for="whatsapp">WhatsApp (com DDD)</label>
-                        <input type="tel" id="whatsapp" placeholder="(67) 99999-9999" required>
-                    </div>
+                <div class="etapas-caixa revelar">
+                    <div class="trilho"><span id="barraEtapas"></span></div>
+                    <ol class="etapas">
+                        <li><span>1</span>Cuidado</li>
+                        <li><span>2</span>Quando</li>
+                        <li><span>3</span>Contato</li>
+                    </ol>
+                </div>
 
-                    <div class="input-group">
-                        <label for="servico">Área de Interesse</label>
-                        <select id="servico">
-                            <option value="Axilas">Depilação Axilas</option>
-                            <option value="Pernas">Depilação Pernas</option>
-                            <option value="Íntima">Depilação Íntima</option>
-                            <option value="Pacote Promocional">Quero saber sobre pacotes</option>
-                        </select>
-                    </div>
+                <form id="cadastroForm" class="revelar" novalidate>
+                    <!-- PASSO 1 -->
+                    <fieldset class="passo">
+                        <legend tabindex="-1">O que você gostaria de fazer?</legend>
+                        <div class="opcoes">
+                                <label class="opcao"><input type="checkbox" name="servico" value="Axilas"><span><i class="fa-solid fa-feather"></i>Axilas</span></label>
+                                <label class="opcao"><input type="checkbox" name="servico" value="Pernas"><span><i class="fa-solid fa-person-walking"></i>Pernas</span></label>
+                                <label class="opcao"><input type="checkbox" name="servico" value="Íntima"><span><i class="fa-solid fa-spa"></i>Íntima</span></label>
+                                <label class="opcao"><input type="checkbox" name="servico" value="Facial"><span><i class="fa-solid fa-face-smile"></i>Facial</span></label>
+                                <label class="opcao"><input type="checkbox" name="servico" value="Pacote Promocional"><span><i class="fa-solid fa-gift"></i>Saber sobre pacotes</span></label>
+                        </div>
+                        <p class="dica">Pode escolher mais de uma opção.</p>
+                    </fieldset>
 
-                    <button type="submit" class="btn-submit">Finalizar Cadastro</button>
-                    <p id="formFeedback" class="feedback-msg"></p>
+                    <!-- PASSO 2 (os dias são criados pelo script.js) -->
+                    <fieldset class="passo">
+                        <legend tabindex="-1">Qual o melhor dia para você?</legend>
+                        <div class="dias" id="listaDias"></div>
+                        <div class="opcoes periodo">
+                                <label class="opcao"><input type="radio" name="periodo" value="Manhã"><span><i class="fa-solid fa-mug-hot"></i>Manhã</span></label>
+                                <label class="opcao"><input type="radio" name="periodo" value="Tarde"><span><i class="fa-solid fa-sun"></i>Tarde</span></label>
+                                <label class="opcao"><input type="radio" name="periodo" value="Noite"><span><i class="fa-solid fa-moon"></i>Noite</span></label>
+                        </div>
+                        <p class="dica">É só uma preferência: o horário é confirmado pelo WhatsApp.</p>
+                    </fieldset>
+
+                    <!-- PASSO 3 -->
+                    <fieldset class="passo">
+                        <legend tabindex="-1">Como podemos te chamar?</legend>
+                        <div class="input-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" placeholder="Digite seu nome" autocomplete="name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="whatsapp">WhatsApp (com DDD)</label>
+                            <input type="tel" id="whatsapp" placeholder="(67) 99999-9999" autocomplete="tel-national" inputmode="tel" required>
+                        </div>
+                        <div class="resumo">
+                            <small><i class="fa-brands fa-whatsapp"></i> Sua mensagem</small>
+                            <p id="resumoMensagem"></p>
+                        </div>
+                    </fieldset>
+
+                    <div class="acoes">
+                        <button type="button" class="btn-voltar" id="btnVoltar">Voltar</button>
+                        <button type="button" class="btn-submit" id="btnContinuar">Continuar</button>
+                        <button type="submit" class="btn-submit" id="btnEnviar"><i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+                    </div>
+                    <p id="formFeedback" class="feedback-msg" role="status"></p>
                 </form>
             </div>
 
             <!-- COMO CHEGAR (DOURADOS - MS) -->
-            <div id="como-chegar" class="location-box">
+            <div id="como-chegar" class="location-box revelar">
                 <h2>Como Chegar</h2>
                 <p><i class="fa-solid fa-location-dot"></i> Atendimento em Dourados - MS</p>
                 <p class="address-detail">R. Izzat Bussuan, 4235 - Vila Arapongas</p>
