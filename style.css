@@ -139,7 +139,7 @@ h1, h2, h3, .brand-name {
 }
 
 /* ==========================================================================
-4. SEÇÃO INÍCIO + VÍDEO ILUSTRATIVO
+4. SEÇÃO INÍCIO + IMAGEM DE DESTAQUE
    ========================================================================== */
 .hero-section {
     padding: 140px 0 80px;
@@ -216,8 +216,8 @@ h1, h2, h3, .brand-name {
     background: rgba(168, 108, 104, 0.1);
 }
 
-/* Moldura do Vídeo */
-.video-frame {
+/* Moldura da Imagem */
+.image-frame {
     position: relative;
     border-radius: 24px;
     overflow: hidden;
@@ -229,22 +229,11 @@ h1, h2, h3, .brand-name {
     margin: 0 auto;
 }
 
-.video-frame video {
+.image-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-}
-
-.video-caption {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background: linear-gradient(transparent, rgba(67, 82, 60, 0.85));
-    color: #fff;
-    padding: 20px 15px 12px;
-    font-size: 0.85rem;
-    text-align: center;
 }
 
 /* ==========================================================================
