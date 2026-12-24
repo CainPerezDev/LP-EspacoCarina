@@ -1,0 +1,507 @@
+/* ==========================================================================
+1. VARIÁVEIS DE CORES (Identidade Visual Carina Perez)
+   ========================================================================== */
+:root {
+    --bg-color: #faeee7;          /* Fundo pêssego/rosé bem suave da logo */
+    --text-dark: #43523c;         /* Verde musgo escuro elegante */
+    --text-muted: #6c7566;        /* Verde acinzentado suave */
+    --gold-primary: #5f7356;      /* Verde oliva principal (botões e destaques) */
+    --gold-hover: #495942;        /* Verde oliva mais escuro para hover */
+    --white-glass: rgba(250, 238, 231, 0.82); /* Cabeçalho e cards translúcidos */
+    --shadow-soft: 0 15px 35px rgba(67, 82, 60, 0.10);
+}
+
+/* ==========================================================================
+2. RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #faeee7;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Canvas 3D fixo no fundo */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Fica atrás de todo o conteúdo */
+    pointer-events: none;
+}
+
+/* ==========================================================================
+3. CABEÇALHO (TOPO)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--white-glass);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(168, 108, 104, 0.25);
+    z-index: 1000;
+    padding: 12px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 90%;
+    object-fit: cover;
+    border: 2px solid #a86c68;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid #a86c68;
+    padding-left: 12px;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text-dark);
+}
+
+.brand-sub {
+    font-size: 0.78rem;
+    color: #a86c68;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a86c68;
+}
+
+.nav-links .btn-agendar {
+    background-color: var(--gold-primary);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.nav-links .btn-agendar:hover {
+    background-color: var(--gold-hover);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+4. SEÇÃO INÍCIO + VÍDEO ILUSTRATIVO
+   ========================================================================== */
+.hero-section {
+    padding: 140px 0 80px;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(168, 108, 104, 0.14);
+    color: #a86c68;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero-info h1 {
+    font-size: 3.4rem;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-info h1 em {
+    color: #a86c68;
+}
+
+.hero-info p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--gold-primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--gold-hover);
+}
+
+.btn-secondary {
+    border: 1px solid #a86c68;
+    color: #a86c68;
+}
+
+.btn-secondary:hover {
+    background: rgba(168, 108, 104, 0.1);
+}
+
+/* Moldura do Vídeo */
+.video-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 4px solid #fff;
+    background: #000;
+    aspect-ratio: 4 / 5; /* Formato vertical elegante */
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(67, 82, 60, 0.85));
+    color: #fff;
+    padding: 20px 15px 12px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+5. CARROSSEL DE CARDS VERTICAIS (1 CENTRO NÍTIDO + 2 LATERAIS EMBAÇADOS)
+   ========================================================================== */
+.carousel-section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 520px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilo Base do Card Vertical */
+.carousel-card {
+    position: absolute;
+    width: 280px;
+    height: 440px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(67, 82, 60, 0.16);
+    transition: all 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6);
+    background: #fff;
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 30px 20px 20px;
+    background: linear-gradient(transparent, rgba(45, 56, 40, 0.92));
+    color: #fff;
+    text-align: center;
+}
+
+.card-overlay h3 {
+    font-size: 1.6rem;
+    color: #f3dcd4;
+    margin-bottom: 5px;
+}
+
+.card-overlay p {
+    font-size: 0.82rem;
+    opacity: 0.92;
+}
+
+/* POSIÇÃO CENTRAL: Maior, nítida e em destaque */
+.carousel-card.active {
+    opacity: 1;
+    z-index: 3;
+    transform: translateX(0) scale(1.08);
+    filter: blur(0px);
+    pointer-events: auto;
+    border: 3px solid #a86c68;
+}
+
+/* POSIÇÃO ESQUERDA: Menor e embaçada */
+.carousel-card.prev {
+    opacity: 0.75;
+    z-index: 2;
+    transform: translateX(-250px) scale(0.82);
+    filter: blur(4px);
+}
+
+/* POSIÇÃO DIREITA: Menor e embaçada */
+.carousel-card.next {
+    opacity: 0.75;
+    z-index: 2;
+    transform: translateX(250px) scale(0.82);
+    filter: blur(4px);
+}
+
+/* Setas Laterais */
+.carousel-arrow {
+    position: absolute;
+    z-index: 10;
+    background: #fff;
+    border: 1px solid #a86c68;
+    color: #a86c68;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-arrow:hover {
+    background: var(--gold-primary);
+    border-color: var(--gold-primary);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+/* ==========================================================================
+6. CADASTRO E COMO CHEGAR
+   ========================================================================== */
+.contact-section {
+    padding: 80px 0 100px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.form-box, .location-box {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(168, 108, 104, 0.25);
+}
+
+.form-box h2, .location-box h2 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+.form-box p, .location-box p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #dfd0c8;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text-dark);
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: #a86c68;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold-primary);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: var(--gold-hover);
+}
+
+.feedback-msg {
+    margin-top: 12px;
+    font-weight: 600;
+    color: #5f7356;
+    text-align: center;
+}
+
+.map-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 15px;
+    border: 1px solid #dfd0c8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(95, 115, 86, 0.08);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+7. RESPONSIVIDADE (CELULAR)
+   ========================================================================== */
+@media (max-width: 850px) {
+    .nav-links a:not(.btn-agendar) {
+        display: none; /* Mantém o botão AGENDAR visível no celular */
+    }
+    .hero-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-info h1 {
+        font-size: 2.5rem;
+    }
+    .carousel-card.prev {
+        transform: translateX(-110px) scale(0.75);
+    }
+    .carousel-card.next {
+        transform: translateX(110px) scale(0.75);
+    }
+    .prev-btn { left: 5px; }
+    .next-btn { right: 5px; }
+}

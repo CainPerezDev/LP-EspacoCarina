@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Carina | Depilação a Cera Marroquina em Dourados-MS</title>
+    <!-- Fontes Google para visual elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Ícones (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CANVAS 3D DE FUNDO (Controlado pelo script.js) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- CABEÇALHO / TOPO -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="brand-area">
+                <!-- TROQUE O SRC PELA SUA LOGO -->
+                <img src="/img/Logo.jpeg" alt="Logo Espaço Carina" class="logo">
+                <div class="brand-text">
+                    <span class="brand-name">Espaço Carina</span>
+                    <span class="brand-sub">Depilação em Dourados-MS</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#como-chegar">Como Chegar</a>
+                <a href="#agendar" class="btn-agendar">AGENDAR</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO 1: INÍCIO + ESPAÇO PARA VÍDEO ILUSTRATIVO -->
+    <section id="inicio" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-info">
+                <span class="badge">Exclusividade & Cuidado</span>
+                <h1>A Arte da Depilação com <em>Cera Marroquina</em></h1>
+                <p>Experimente um método 100% natural, menos doloroso e que hidrata profundamente a sua pele. Atendimento especializado em Dourados-MS.</p>
+                <div class="hero-buttons">
+                    <a href="#agendar" class="btn-primary">Quero Agendar Agora</a>
+                    <a href="#servicos" class="btn-secondary">Espaço Carina</a>
+                </div>
+            </div>
+
+            <!-- ÁREA DO VÍDEO ILUSTRATIVO -->
+            <div class="hero-video-wrapper">
+                <div class="video-frame">
+                    <!-- 
+                        PARA USAR SEU PRÓPRIO VÍDEO: 
+                        Substitua a tag <video> abaixo colocando o caminho do seu arquivo em src="seu-video.mp4" 
+                    -->
+                    <video autoplay muted loop playsinline poster="/img/Carina ConvidaCafe.jpeg">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-39875-large.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeos.
+                    </video>
+                    <div class="video-caption">Conheça nosso espaço!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: CARROSSEL 3D CENTRALIZADO (3 CARDS VERTICAIS) -->
+    <section id="servicos" class="carousel-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sua pele mais lisa, macia e renovada com o toque da Cera Marroquina.</h2>
+                <p>Navegue pelas setas para conhecer os detalhes do nosso atendimento</p>
+            </div>
+
+            <div class="carousel-container">
+                <!-- Seta Esquerda -->
+                <button class="carousel-arrow prev-btn" id="prevBtn" aria-label="Anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- Palco dos Cards Verticais (Sempre 3 visíveis: Esquerda, Centro, Direita) -->
+                <div class="carousel-track" id="carouselTrack">
+                    
+                    <!-- CARD 1 (TROQUE AS FOTOS NOS LINKS SRC ABAIXO) -->
+                    <div class="carousel-card" data-index="0">
+                        <img src="/img/Cera ilustrativa marroquina choc..jpeg" alt="Cera Marroquina">
+                        <div class="card-overlay">
+                            <h3>Cera Marroquina</h3>
+                            <p>Fórmula natural com propriedades calmantes e hidratantes.</p>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="carousel-card" data-index="1">
+                        <img src="/img/ExAntesDepoisBarba.jpeg" alt="Depilação Facial">
+                        <div class="card-overlay">
+                            <h3>Depilação Facial</h3>
+                            <p>Delicadeza máxima para regiões sensíveis do rosto.</p>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="carousel-card" data-index="2">
+                        <img src="/img/FotoCeraNaPele perna.jpeg" alt="Depilação Corporal">
+                        <div class="card-overlay">
+                            <h3>Depilação Corporal</h3>
+                            <p>Pele lisa por muito mais tempo e sem irritações.</p>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="carousel-card" data-index="3">
+                        <img src="/img/SalaAtendimento.jpeg" alt="SalaAtendimento">
+                        <div class="card-overlay">
+                            <h3>Nosso Espaço</h3>
+                            <p>Aqui temos todo o cuidado para você se sentir bem</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Seta Direita -->
+                <button class="carousel-arrow next-btn" id="nextBtn" aria-label="Próximo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: CADASTRO DE CLIENTE / AGENDAMENTO E COMO CHEGAR -->
+    <section id="agendar" class="contact-section">
+        <div class="container contact-grid">
+            
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <div class="form-box">
+                <h2>Cadastre-se & Agende</h2>
+                <p>Preencha seus dados para garantir seu horário ou receber novidades e promoções exclusivas.</p>
+                
+                <form id="cadastroForm">
+                    <div class="input-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="whatsapp">WhatsApp (com DDD)</label>
+                        <input type="tel" id="whatsapp" placeholder="(67) 99999-9999" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="servico">Área de Interesse</label>
+                        <select id="servico">
+                            <option value="Axilas">Depilação Axilas</option>
+                            <option value="Pernas">Depilação Pernas</option>
+                            <option value="Íntima">Depilação Íntima</option>
+                            <option value="Pacote Promocional">Quero saber sobre pacotes</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Finalizar Cadastro</button>
+                    <p id="formFeedback" class="feedback-msg"></p>
+                </form>
+            </div>
+
+            <!-- COMO CHEGAR (DOURADOS - MS) -->
+            <div id="como-chegar" class="location-box">
+                <h2>Como Chegar</h2>
+                <p><i class="fa-solid fa-location-dot"></i> Atendimento em Dourados - MS</p>
+                <p class="address-detail">R. Izzat Bussuan, 4235 - Vila Arapongas</p>
+                
+                <!-- Mapa Incorporado de Dourados-MS (Você pode trocar pelo link exato do seu Google Maps) -->
+                <div class="map-frame">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3693.6660733038666!2d-54.78660388828797!3d-22.214793179663385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9489077fea7465fd%3A0x236a59c8f8a29b9b!2sR.%20Izzat%20Bussuan%2C%204235%20-%20Vila%20Arapongas%2C%20Dourados%20-%20MS%2C%2079831-010!5e0!3m2!1spt-BR!2sbr!4v1797197316485!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="260" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Espaço Carina - Depilação a Cera Marroquina | Dourados-MS</p>
+    </footer>
+
+    <!-- Biblioteca Three.js para o Efeito 3D de Fundo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
